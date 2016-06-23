@@ -1,6 +1,3 @@
-
-# Custom fakeroute topologies
-
 Fakeroute explores successively the following directories until finding some valid configuration files:
 * "./targets",
 *  "~/.fakeroute/targets"
