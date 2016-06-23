@@ -1,6 +1,6 @@
 # Introduction
 
-Fakeroute is a simple tool that simulates network topologies by intercepting traceroute probes towards a set of addresses. Topologies are made of text files describing the successive links, allowing for the presence of load balancers. The tool has been designed to test traceroute-like programs.
+`fakeroute` is a simple tool that simulates network topologies by intercepting `traceroute`-like probes towards a set of IP addresses. Topologies are made of text files describing the successive links, allowing for the presence of load balancers. The tool has been designed to test `traceroute`-like programs.
 
 # Installation
 
@@ -13,7 +13,7 @@ aptitude safe-upgrade
 aptitude install git python python-setuptools python-netfilter python-nfqueue python-dpkt
 ```
 
-  * Note: if a python module is not available, no worries, setup.py will install it automatically.
+  * Note: if a python module is not available, no worries, `setup.py` will install it automatically (see step 3).
 
 2) Get the sources:
 
@@ -30,23 +30,23 @@ cd ~/git/fakeroute
 python setup.py install
 ```
 
-This will install missing python module and configure fakeroute.
+This will install missing python module and configure `fakeroute`.
 
 # Run fakeroute
 
-Fakeroute emulate topologies that you can "probe" by performing traceroute measurements. By default, fakeroute propose some samples using the following targets IPs (see [here](https://github.com/libparistraceroute/fakeroute/tree/master/targets)):
+`fakeroute` emulates topologies that you can "probe" by performing `traceroute` measurements. By default, `fakeroutè propose some samples using the following targets IPs (see [here](https://github.com/libparistraceroute/fakeroute/tree/master/targets)):
   * in IPv4: `1.1.1.1`, `1.1.1.2`, `1.1.1.3`, `1.1.1.4`, `1.1.1.5`, `1.1.1.6`, `1.1.1.7`, `1.1.1.8`, `1.1.1.9`
   * in IPv6: `2001:db8:85a3::8a2e:370:7338`
 
 ## IPv4
 
-1) If your primary network interface (let say eth0) has no IPv4 address, you cannot route the fakeroute destinations. In our samples every fakeroute nodes belong to 1.1.1.0/24, so you may run as root:
+1) If your primary network interface (let say `eth0`) has no IPv4 address, you cannot route the fakeroute destinations. In our samples, each nodes belong to 1.1.1.0/24, so you may run as root:
 
 ```
 ifconfig eth0:1 1.1.1.28/24
 ```
 
-2) Then run fakeroute as root:
+2) Then run `fakeroute` as root:
 
 ```
 cd ~/git/fakeroute/
@@ -65,29 +65,29 @@ I: Adding iptables rules for handled destinations (see "iptables -nL" and "ip6ta
 I: Running...
 ```
 
-To simulate random load-balancing, fakeroute uses a random number generator. By default, the generator will be seeded with current linux time. If you would like to define your own seed, add the option [--seed seed].
+To simulate random load-balancing, `fakeroute` uses a random number generator. By default, the generator will be seeded with current linux time. If you would like to define your own seed, add the option `--seed SEED`.
 
 ```
 ./fakeroute/fakeroute -4 --seed 123
 ```
 
-3) Run a traceroute measurement toward one of these destinations:
+3) Run a `traceroute` measurement toward one of these destinations:
 
 ```
 paris-traceroute 1.1.1.1
 ```
 
-4) Press ctrl-c to stop fakeroute.
+4) Press ctrl-c to stop `fakeroute`.
 
 ## IPv6
 
-1) If your primary network interface (let say eth0) has no IPv6 address, you cannot route the fakeroute destinations. In our samples every fakeroute nodes belong to `2001:0db8:85a3:0000:0000:8a2e:0370:7330/64`, so you may run as root:
+1) If your primary network interface (let say eth0) has no IPv6 address, you cannot route the `fakeroute` destinations. In our samples each nodes belong to `2001:0db8:85a3:0000:0000:8a2e:0370:7330/64`, so you may run as root:
 
 ```
 ifconfig eth0 inet6 add 2001:0db8:85a3:0000:0000:8a2e:0370:7330/64
 ```
 
-2) Run fakeroute as root:
+2) Run `fakeroute` as root:
 
 ```
 cd ~/git/fakeroute/
@@ -103,21 +103,21 @@ I: Adding iptables rules for handled destinations (see "iptables -nL" and "ip6ta
 I: Running...
 ```
 
-To simulate random load-balancing, fakeroute uses a random number generator. By default, the generator will be seeded with current linux time. If you would like to define your own seed, add the option [--seed seed].
+To simulate random load-balancing, `fakeroute` uses a random number generator. By default, the generator will be seeded with current linux time. If you would like to define your own seed, add the option [--seed seed].
 
 ```
 ./fakeroute/fakeroute -6 --seed 123
 ```
 
-3) Run a traceroute measurement toward this destination:
+3) Run a `traceroute` measurement toward this destination:
 
 ```
 traceroute6 2001:db8:85a3::8a2e:370:7338
 ```
 
-4) Press ctrl-c to stop fakeroute.
+4) Press ctrl-c to stop `fakeroute`.
 
-= Define your own network topologies =
+# How to define custom network topologies
 
 Fakeroute explores successively the following directories until finding some valid configuration files:
 * "./targets",
@@ -130,7 +130,7 @@ Write your own file in one of these directory. The filename must respect the fol
 <ip_address>-<description>
 ```
 
-... (for example "1.1.1.1-asymlb"), otherwise this file will be ignored by fakeroute. "ip_address" denotes a fakeroute destination that you can probe with a traceroute-like tool.
+... (for example `"1.1.1.1-asymlb"`), otherwise this file will be ignored by fakeroute. `ip_address` denotes a fakeroute destination that you can probe with a `traceroute`-like tool.
 
 The first line of your file should be:
 
@@ -158,11 +158,11 @@ start 10.0.0.1
 10.0.0.7 end
 ```
 
-You may use "plot" (see next section) to draw the corresponding network topology into a png file.
+You may use `plot` script (see next section) to draw the corresponding network topology into a png file.
 
 # Drawing fakeroute topologies
 
-1) Install needed packages (assuming fakeroute already works fine)
+1) Install fakeroute and `python-pydot` package.
   * Debian: run as root the following commands
 
 ```
@@ -171,7 +171,7 @@ aptitude safe-upgrade
 aptitude install python-pydot
 ```
 
-2) Go to the fakeroute directory and run plot by passing as parameter the fakeroute target IP (for instance 1.1.1.1):
+2) Go to the `fakeroute` directory and run plot by passing as parameter the fakeroute target IP (for instance `1.1.1.1`):
 
 ```
 cd ~git/fakeroute/
