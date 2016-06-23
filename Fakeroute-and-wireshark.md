@@ -1,6 +1,6 @@
 To observe packet handled and returned by `fakeroute`:
 
-1) Install wireshark
+1) Install `wireshark`.
 * Debian: run as root:
 
 ```
