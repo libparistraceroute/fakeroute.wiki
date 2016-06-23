@@ -1,4 +1,4 @@
-1) Install fakeroute and `python-pydot` package.
+1) [Install fakeroute](https://github.com/libparistraceroute/fakeroute/wiki/Installation) and `python-pydot` package.
   * Debian: run as root the following commands
 
 ```
