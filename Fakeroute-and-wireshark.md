@@ -11,8 +11,8 @@ aptitude install wireshark
 
 2) Run `wireshark` with sufficient grants. This can be achieved via `gksudo` or `kdesudo`:
 
-`̀`̀̀
+```
 kdesudo wireshark &
-`̀`̀̀
+```
 
 3) Sniff `lo` interface. You can add some filters (for instance related to the target IP).
