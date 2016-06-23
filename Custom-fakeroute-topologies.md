@@ -3,7 +3,7 @@ Fakeroute explores successively the following directories until finding some val
 *  "~/.fakeroute/targets"
 * "/etc/fakeroute/targets"
 
-Write your own file in one of these directory. The filename must respect the following pattern:
+Write your own file in one of these directories. The filename must respect the following pattern:
 
 ```
 <ip_address>-<description>
