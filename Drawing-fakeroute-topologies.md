@@ -1,6 +1,3 @@
-
-# Drawing fakeroute topologies
-
 1) Install fakeroute and `python-pydot` package.
   * Debian: run as root the following commands
 
