@@ -34,7 +34,7 @@ This will install missing python module and configure fakeroute.
 
 # Run fakeroute
 
-Fakeroute emulate topologies that you can "probe" by performing traceroute measurements. By default, fakeroute propose some samples using the following targets IPs (see [https://code.google.com/p/paris-traceroute/source/browse/?repo=fakeroute#git%2Ffakeroute%2Ftargets fakeroute/targets]):
+Fakeroute emulate topologies that you can "probe" by performing traceroute measurements. By default, fakeroute propose some samples using the following targets IPs (see [here](https://github.com/libparistraceroute/fakeroute/tree/master/targets)):
   * in IPv4: `1.1.1.1`, `1.1.1.2`, `1.1.1.3`, `1.1.1.4`, `1.1.1.5`, `1.1.1.6`, `1.1.1.7`, `1.1.1.8`, `1.1.1.9`
   * in IPv6: `2001:db8:85a3::8a2e:370:7338`
 
@@ -81,7 +81,7 @@ paris-traceroute 1.1.1.1
 
 ## IPv6
 
-1) If your primary network interface (let say eth0) has no IPv6 address, you cannot route the fakeroute destinations. In our samples every fakeroute nodes belong to 2001:0db8:85a3:0000:0000:8a2e:0370:7330/64, so you may run as root:
+1) If your primary network interface (let say eth0) has no IPv6 address, you cannot route the fakeroute destinations. In our samples every fakeroute nodes belong to `2001:0db8:85a3:0000:0000:8a2e:0370:7330/64`, so you may run as root:
 
 ```
 ifconfig eth0 inet6 add 2001:0db8:85a3:0000:0000:8a2e:0370:7330/64
@@ -160,7 +160,7 @@ start 10.0.0.1
 
 You may use "plot" (see next section) to draw the corresponding network topology into a png file.
 
-= Drawing fakeroute topologies =
+# Drawing fakeroute topologies
 
 1) Install needed packages (assuming fakeroute already works fine)
   * Debian: run as root the following commands
