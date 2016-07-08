@@ -1,5 +1,5 @@
 `fakeroute` emulates topologies that you can "probe" by performing `traceroute` measurements. By default, `fakeroutè propose some samples using the following targets IPs (see [here](https://github.com/libparistraceroute/fakeroute/tree/master/targets)):
-  * in IPv4: `1.1.1.1`, `1.1.1.2`, `1.1.1.3`, `1.1.1.4`, `1.1.1.5`
+  * in IPv4: `127.1.1.1`, `127.1.1.2`, `127.1.1.3`, `127.1.1.4`, `127.1.1.5`
   * in IPv6: `2001:db8:85a3::8a2e:370:7338`
 
 ## IPv4
@@ -7,7 +7,7 @@
 1) If your primary network interface (let say `eth0`) has no IPv4 address, you cannot route the fakeroute destinations. In our samples, each nodes belong to 1.1.1.0/24, so you may run as root:
 
 ```
-ifconfig eth0:1 1.1.1.28/24
+ifconfig eth0:1 127.1.1.28/24
 ```
 
 2) Then run `fakeroute` as root:
@@ -20,12 +20,15 @@ cd ~/git/fakeroute/
 You should see something like this:
 
 ```
-I: Handling IPv4 probe packets...
-   [                          1.1.1.4 ] Weird load balancer
-   [                          1.1.1.1 ] Simple asymmetric load balancer
-   [                          1.1.1.2 ] Simple load balancer
-   [                          1.1.1.3 ] Two-levels simple load balancers
-I: Adding iptables rules for handled destinations (see "iptables -nL" and "ip6tables -nL")
+# ./fakeroute/fakeroute                                                                                                                      
+I: You should run either './fakeroute/fakeroute -4' or either './fakeroute/fakeroute -6'. Default set to '-4'                                                                                 
+I: Handling IPv4 probe packets...                                                                                                                                                             
+   [                        127.1.1.3 ] Two-levels simple load balancers                                                                                                                      
+   [                        127.1.1.2 ] Simple load balancer                                                                                                                                  
+   [                        127.1.1.1 ] Simple asymmetric load balancer                                                                                                                       
+   [                        127.1.1.5 ] Big fan out to 25 separate routes and then converge back                                                                                              
+   [                        127.1.1.4 ] Weird load balancer                                                                                                                                   
+I: Adding iptables rules for handled destinations (see "iptables -nL" and "ip6tables -nL")                                                                                                    
 I: Running...
 ```
 
@@ -38,7 +41,7 @@ To simulate random load-balancing, `fakeroute` uses a random number generator. B
 3) Run a `traceroute` measurement toward one of these destinations:
 
 ```
-paris-traceroute 1.1.1.1
+paris-traceroute 127.1.1.1
 ```
 
 4) Press ctrl-c to stop `fakeroute`.
