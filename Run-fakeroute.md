@@ -1,5 +1,5 @@
 `fakeroute` emulates topologies that you can "probe" by performing `traceroute` measurements. By default, `fakeroutè propose some samples using the following targets IPs (see [here](https://github.com/libparistraceroute/fakeroute/tree/master/targets)):
-  * in IPv4: `1.1.1.1`, `1.1.1.2`, `1.1.1.3`, `1.1.1.4`, `1.1.1.5`, `1.1.1.6`, `1.1.1.7`, `1.1.1.8`, `1.1.1.9`
+  * in IPv4: `1.1.1.1`, `1.1.1.2`, `1.1.1.3`, `1.1.1.4`, `1.1.1.5`
   * in IPv6: `2001:db8:85a3::8a2e:370:7338`
 
 ## IPv4
