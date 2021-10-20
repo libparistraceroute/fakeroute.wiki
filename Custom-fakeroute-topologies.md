@@ -9,7 +9,10 @@ Write your own file in one of these directories. The filename must respect the f
 <ip_address>-<description>
 ```
 
-... (for example `"1.1.1.1-asymlb"`), otherwise this file will be ignored by fakeroute. `ip_address` denotes a fakeroute destination that you can probe with a `traceroute`-like tool.
+_Example:_ `"1.1.1.1-asymlb"`.
+* `ip_address` denotes a fakeroute destination that you can probe with a `traceroute`-like tool;
+* `description` is an arbitrary name.
+It's important to follow this convention, otherwise the file is ignored by `fakeroute`. 
 
 The first line of your file should be:
 
