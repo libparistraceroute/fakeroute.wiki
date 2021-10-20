@@ -1,5 +1,4 @@
-# Custom fakeroute topologies
-## Important files
+# Important files
 
 `fakeroute` explores successively the following directories until finding some valid configuration files:
 * `./targets`
@@ -14,7 +13,7 @@ _Example:_ `"1.1.1.1-asymlb"`.
 
 _Remark:_ It's important to follow this convention, otherwise the file is ignored by `fakeroute`.
 
-## `fakeroute` file format
+# `fakeroute` file format
 
 The first line of your file should be:
 
@@ -41,7 +40,6 @@ start 10.0.0.1
 10.0.0.6 10.0.0.7
 10.0.0.7 end
 ```
-
-## Drawing the topology
+# Drawing the topology
 
 You may use the [`plot` script](https://github.com/libparistraceroute/fakeroute/wiki/Drawing-fakeroute-topologies) to draw the corresponding network topology into a `png` file.
