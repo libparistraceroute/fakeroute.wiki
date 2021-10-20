@@ -37,4 +37,4 @@ start 10.0.0.1
 10.0.0.7 end
 ```
 
-You may use `plot` script (see [here](https://github.com/libparistraceroute/fakeroute/wiki/Drawing-fakeroute-topologies)) to draw the corresponding network topology into a png file.
+You may use the [`plot` script](https://github.com/libparistraceroute/fakeroute/wiki/Drawing-fakeroute-topologies) to draw the corresponding network topology into a `png` file.
