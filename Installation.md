@@ -11,8 +11,6 @@ apt safe-upgrade
 apt install git python python-setuptools python-netfilter python-nfqueue python-dpkt
 ```
 
-  * Note: if a python module is not available, no worries, `setup.py` will install it automatically (see step 3).
-
 2) [Install `libparistraceroute`](https://github.com/libparistraceroute/libparistraceroute/wiki/Installation). We recommend you to use `git` and to install the last version of `libparistraceroute`.
 
 3) Get the sources:
@@ -23,7 +21,7 @@ cd ~/git
 git clone https://github.com/libparistraceroute/fakeroute.git
 ```
 
-4) Then run as root:
+4) Then run as root (note this might install automatically missing python dependencies):
 
 ```shell
 cd ~/git/fakeroute
