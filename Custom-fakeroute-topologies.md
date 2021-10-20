@@ -1,7 +1,7 @@
 Fakeroute explores successively the following directories until finding some valid configuration files:
-* "./targets",
-*  "~/.fakeroute/targets"
-* "/etc/fakeroute/targets"
+* `./targets`
+* `~/.fakeroute/targets`
+* `/etc/fakeroute/targets`
 
 Write your own file in one of these directories. The filename must respect the following pattern:
 
