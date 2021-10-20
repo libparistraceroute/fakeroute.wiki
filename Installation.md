@@ -7,7 +7,7 @@
 
 ```shell
 apt update
-apt safe-upgrade
+apt upgrade
 apt install git python python-setuptools python-netfilter python-nfqueue python-dpkt
 ```
 
